@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a story set during Prisoner of Azkaban or Goblet of Fire. Explore each 3D atlas, follow character arcs by chapter and save ideas in this browser.">
+  <title>Malfoid story planner · The Draconia Affair</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="notebook/atlas.css">
+  <script defer src="notebook/reference.js"></script>
+  <script defer src="notebook/book-segments.js"></script>
+  <script defer src="notebook/book-three.js"></script>
+  <script defer src="notebook/books.js"></script>
+  <script defer src="notebook/landscapes.js"></script>
+  <script defer src="notebook/third-year-scenes.js"></script>
+  <script defer src="notebook/map.js"></script>
+  <script defer src="notebook/components.js"></script>
+  <script defer src="notebook/notes.js"></script>
+  <script defer src="notebook/outline-docx.js"></script>
+  <script defer src="notebook/note-files.js"></script>
+  <script defer src="notebook/atlas.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#book-atlas">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="studio" href="series.html">Viper Studios</a>
+      <nav aria-label="Main navigation">
+        <a href="series.html#cast">The Cast</a>
+        <a href="series.html#episodes">Episodes</a>
+        <a href="./" id="notebook-home" aria-current="page">Malfoid story planner</a>
+      </nav>
+    </div>
+  </header>
+  <main id="book-atlas" class="wrap">
+    <div class="notebook-intro">
+      <div>
+        <nav class="book-switch" aria-label="Choose a book">
+          <a href="?book=3" data-book="3" aria-label="Book 3, Prisoner of Azkaban">Book 3</a>
+          <a href="?book=4" data-book="4" aria-label="Book 4, Goblet of Fire">Book 4</a>
+        </nav>
+        <h1 id="book-title"></h1>
+      </div>
+      <div class="notebook-guide">
+        <p>Explore a scene in the <strong>Atlas</strong>. In <strong>Characters</strong>, follow an arc and ask, “What if they chose differently?” Save ideas under any place or profile. Open <strong>My notes</strong> to see them for this book.</p>
+        <p><em>More books are coming soon.</em></p>
+      </div>
+    </div>
+    <div class="notebook-bar">
+      <div class="tabs" role="tablist" aria-label="Notebook sections">
+        <button id="da-map-tab" type="button" role="tab" aria-controls="da-locations" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Atlas
+        </button>
+        <button id="da-cast-tab" type="button" role="tab" aria-controls="da-characters" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v1"/></svg>Characters
+        </button>
+        <button id="da-notes-tab" type="button" role="tab" aria-controls="da-notes" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9a2 2 0 0 1 3 3l-9 9zM17 4l3 3"/></svg>My notes
+        </button>
+      </div>
+      <p class="storage-hint">Notes save in this browser on this device.</p>
+    </div>
+    <section id="da-locations" role="tabpanel" aria-labelledby="da-map-tab">
+      <section class="viewer" aria-label="Interactive map">
+        <div id="da-regions" class="row" role="group" aria-label="Map regions"></div>
+        <div id="da-map">
+          <canvas id="da-world" aria-hidden="true"></canvas>
+          <canvas id="da-overlay" role="img" aria-label="Interactive 3D landscape. Tap a labelled place, drag to orbit, pinch to zoom or choose a location below."></canvas>
+        </div>
+        <div class="toolbar row">
+          <div class="row camera" role="group" aria-label="3D camera">
+            <button id="da-wide" aria-label="Show whole area">Overview</button>
+            <button id="da-left" aria-label="Rotate left" title="Rotate left">↶</button>
+            <button id="da-right" aria-label="Rotate right" title="Rotate right">↷</button>
+            <button id="da-minus" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="da-plus" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+          <span class="hint"><span class="mouse">Drag to orbit · Shift-drag to pan · Scroll to zoom</span><span class="touch">Drag to orbit · Pinch to zoom</span></span>
+        </div>
+        <div class="legend row">
+          <span><i class="novel"></i><span id="book-legend"></span></span>
+          <span><i class="place"></i>Other location</span>
+          <span><i class="notes"></i>My notes</span>
+        </div>
+        <label class="select"><span class="sr">Go to a place</span><select id="da-places"></select></label>
+        <div id="da-guide" hidden></div>
+      </section>
+      <article id="da-detail" aria-label="Location details"></article>
+    </section>
+    <section id="da-characters" role="tabpanel" aria-labelledby="da-cast-tab" hidden>
+      <aside aria-label="Character directory">
+        <div class="roster-heading"><h2>Characters</h2><span id="da-total"></span></div>
+        <div class="roster" id="da-leads" aria-label="Featured characters"></div>
+        <label class="select"><span class="sr">Choose a character</span><select id="da-people"></select></label>
+        <div class="roster" id="da-roster"></div>
+      </aside>
+      <article id="da-profile" aria-label="Character profile"></article>
+    </section>
+    <section id="da-notes" role="tabpanel" aria-labelledby="da-notes-tab" hidden></section>
+    <div class="sr" id="da-live" role="status" aria-live="polite"></div>
+    <div class="references">
+      <span>Book references</span>
+      <a href="https://www.hp-lexicon.org/2006/03/25/goblet-fire-chapter-chapter/" target="_blank" rel="noreferrer">The Harry Potter Lexicon</a>
+      <a href="https://en.wikibooks.org/wiki/Muggles%27_Guide_to_Harry_Potter/Books/Goblet_of_Fire" target="_blank" rel="noreferrer">Chapter guide</a>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="studio" href="series.html">Viper Studios</a>
+        <p>A non-commercial fan work. The Harry Potter characters and setting belong to J.K. Rowling and Warner Bros. Mei Hawthorne is an original Viper Studios character.</p>
+      </div>
+      <a href="https://www.youtube.com/@viperstudios3/videos" target="_blank" rel="noopener noreferrer">Viper Studios on YouTube</a>
+    </div>
+  </footer>
+</body>
+</html>
